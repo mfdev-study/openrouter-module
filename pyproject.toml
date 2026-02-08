@@ -1,5 +1,5 @@
 [project]
-name = "openrouter-playground"
+name = "openrouter-module"
 version = "0.1.0"
 description = "Simple app for testing and exploring OpenRouter API"
 requires-python = ">=3.10"

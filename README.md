@@ -1,6 +1,6 @@
-# OpenRouter Playground
+# OpenRouter Module
 
-Simple app for testing and exploring OpenRouter API.
+Simple module for interacting with the OpenRouter API.
 
 ## Setup
 
@@ -71,13 +71,13 @@ Hello! How are you?
 Import the module in your own projects:
 
 ```python
-from openrouter_playground import chat, list_models, OpenRouterClient, list_free_models
+from openrouter_module import chat, list_models, OpenRouterClient, list_free_models
 ```
 
 ### Quick Chat
 
 ```python
-from openrouter_playground import chat
+from openrouter_module import chat
 
 # Uses default model from OPENROUTER_MODEL env var
 response = chat("Hello, world!")
@@ -94,7 +94,7 @@ response = chat("Hello!", api_key="your-openrouter-api-key")
 ### List Models
 
 ```python
-from openrouter_playground import list_models
+from openrouter_module import list_models
 
 # Get first 20 models
 models, total = list_models(page=0, per_page=20)
@@ -109,7 +109,7 @@ models, total = list_models(page=1, per_page=20)
 ### Use the Client Class
 
 ```python
-from openrouter_playground import OpenRouterClient
+from openrouter_module import OpenRouterClient
 
 # Initialize with API key from env
 client = OpenRouterClient()
@@ -138,7 +138,7 @@ print(f"Saved {len(free_models)} models")
 ### Fetch Free Models from API
 
 ```python
-from openrouter_playground import list_free_models
+from openrouter_module import list_free_models
 
 # Fetch and save free models to file
 free_models = list_free_models(api_key="your-key")
@@ -155,8 +155,8 @@ Check https://openrouter.ai/collections/free-models for current free models.
 ## File Structure
 
 ```
-openrouter-playground/
-├── src/openrouter_playground/
+openrouter-module/
+├── src/openrouter_module/
 │   ├── __init__.py      # Package exports
 │   └── client.py        # OpenRouterClient class + functions
 ├── main.py              # CLI entry point
@@ -174,13 +174,13 @@ Add to your `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-    "openrouter-playground @ git+https://github.com/yourusername/openrouter-playground.git",
+    "openrouter-module @ git+https://github.com/yourusername/openrouter-module.git",
 ]
 ```
 
 Or install locally:
 
 ```bash
-cd /path/to/openrouter-playground
+cd /path/to/openrouter-module
 pip install -e .
 ```

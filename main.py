@@ -6,7 +6,7 @@ load_dotenv()
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
-from openrouter_playground import OpenRouterClient, list_models
+from openrouter_module import OpenRouterClient, list_models
 
 MODELS_FILE = "free_models.txt"
 current_model = os.getenv("OPENROUTER_MODEL", "anthropic/claude-3-5-sonnet")

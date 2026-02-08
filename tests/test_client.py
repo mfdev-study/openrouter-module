@@ -5,7 +5,7 @@ import pytest
 from unittest.mock import Mock, patch, mock_open
 from pathlib import Path
 
-from openrouter_playground import OpenRouterClient, chat, list_models, list_free_models
+from openrouter_module import OpenRouterClient, chat, list_models, list_free_models
 
 
 class TestOpenRouterClient:
@@ -34,7 +34,7 @@ class TestOpenRouterClient:
         client = OpenRouterClient(api_key="test-key", base_url="https://custom.api/v1")
         assert client.base_url == "https://custom.api/v1"
 
-    @patch("openrouter_playground.client.OpenAI")
+    @patch("openrouter_module.client.OpenAI")
     def test_chat_success(self, mock_openai_class):
         """Test successful chat completion."""
         # Setup mock
@@ -61,7 +61,7 @@ class TestOpenRouterClient:
             messages=[{"role": "user", "content": "Test prompt"}],
         )
 
-    @patch("openrouter_playground.client.OpenAI")
+    @patch("openrouter_module.client.OpenAI")
     def test_chat_with_default_model(self, mock_openai_class, monkeypatch):
         """Test chat with default model from environment."""
         monkeypatch.setenv("OPENROUTER_MODEL", "default/model")
@@ -82,7 +82,7 @@ class TestOpenRouterClient:
 
         assert model == "default/model"
 
-    @patch("openrouter_playground.client.OpenAI")
+    @patch("openrouter_module.client.OpenAI")
     def test_chat_no_content_raises(self, mock_openai_class):
         """Test that ValueError is raised when no content is received."""
         mock_client = Mock()
@@ -162,7 +162,7 @@ model-5 | 4096
         assert models == []
         assert total == 0
 
-    @patch("openrouter_playground.client.OpenAI")
+    @patch("openrouter_module.client.OpenAI")
     def test_fetch_and_save_free_models(self, mock_openai_class, tmp_path, monkeypatch):
         """Test fetching and saving free models."""
         mock_client = Mock()
@@ -208,7 +208,7 @@ model-5 | 4096
         assert "free/model-2" in content
         assert "paid/model-1" not in content
 
-    @patch("openrouter_playground.client.OpenAI")
+    @patch("openrouter_module.client.OpenAI")
     def test_fetch_free_models_missing_pricing(
         self, mock_openai_class, tmp_path, monkeypatch
     ):
@@ -237,7 +237,7 @@ model-5 | 4096
 class TestConvenienceFunctions:
     """Tests for module-level convenience functions."""
 
-    @patch("openrouter_playground.client.OpenRouterClient")
+    @patch("openrouter_module.client.OpenRouterClient")
     def test_chat_function(self, mock_client_class):
         """Test the chat() convenience function."""
         mock_client = Mock()
@@ -266,7 +266,7 @@ model-2 | 8192
         assert total == 2
         assert len(models) == 2
 
-    @patch("openrouter_playground.client.OpenRouterClient")
+    @patch("openrouter_module.client.OpenRouterClient")
     def test_list_free_models_function(self, mock_client_class):
         """Test the list_free_models() convenience function."""
         mock_client = Mock()
@@ -297,7 +297,7 @@ google/gemini-pro | 128000
 deepseek/deepseek-chat | 64000
 """)
 
-        from openrouter_playground.client import load_models_from_file
+        from openrouter_module.client import load_models_from_file
 
         models, total = load_models_from_file(str(models_file))
 
@@ -317,7 +317,7 @@ model-with-ctx | 4096
 model-without-ctx
 """)
 
-        from openrouter_playground.client import load_models_from_file
+        from openrouter_module.client import load_models_from_file
 
         models, total = load_models_from_file(str(models_file))
 
@@ -326,7 +326,7 @@ model-without-ctx
 
     def test_file_not_found(self, tmp_path):
         """Test behavior when file doesn't exist."""
-        from openrouter_playground.client import load_models_from_file
+        from openrouter_module.client import load_models_from_file
 
         models, total = load_models_from_file(str(tmp_path / "nonexistent.txt"))
 
